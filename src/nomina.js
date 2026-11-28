@@ -323,6 +323,8 @@ export function diferenciasConSAS(estado) {
   return {
     filas,
     pendienteReclamar: redondear(-suma(aReclamar)) || 0, // sin nada pendiente, 0 y no -0
+    // Ya reclamado pero aun sin cobrar: sigue restando del saldo hasta que llegue.
+    reclamadoPendiente: redondear(-suma(filas.filter((f) => f.diferencia < 0 && f.reclamada))) || 0,
     pagadoDeMas: suma(filas.filter((f) => f.diferencia > 0)),
     saldo: suma(filas),
   };

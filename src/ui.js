@@ -753,11 +753,12 @@ export function iniciar(raiz, almacen) {
     return `<div class="tarjeta"><strong class="etiqueta">Diferencias con el SAS</strong>
       <table>${filas}
         <tr><td>Te deben (sin reclamar)</td><td class="cifra">${eur(r.pendienteReclamar)}</td></tr>
+        <tr><td>Reclamado, pendiente de cobro</td><td class="cifra">${eur(r.reclamadoPendiente)}</td></tr>
         <tr><td>Te pagaron de más</td><td class="cifra">${eur(r.pagadoDeMas)}</td></tr>
         <tr><td class="total">Saldo</td><td class="cifra total">${r.saldo > 0 ? "+" : ""}${eur(r.saldo)}</td></tr>
       </table>
       <p class="aviso">Negativo: te pagaron menos horas de las que hiciste. Positivo: más.
-        El saldo junta todos los meses; lo que te pagaron de más puede compensar lo que te deben.</p></div>`;
+        El saldo junta todos los meses: lo reclamado sigue contando hasta que lo cobres, y lo que te pagaron de más puede compensar lo que te deben.</p></div>`;
   }
 
   // El tipo de IRPF se regulariza y puede moverse mes a mes. Se enseña la deriva

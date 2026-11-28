@@ -208,11 +208,15 @@ test("diferencias con el SAS (horario real): julio te deben 15,78, agosto 15,78 
   let r = diferenciasConSAS(e);
   assert.deepEqual(r.filas.map((f) => [f.periodo, f.diferencia]), [["2026-07", -15.78], ["2026-08", 15.78]]);
   assert.equal(r.pendienteReclamar, 15.78);
+  assert.equal(r.reclamadoPendiente, 0);
   assert.equal(r.pagadoDeMas, 15.78);
   assert.equal(r.saldo, 0);
   e.nominas[0].reclamada = "2026-09-29";
   r = diferenciasConSAS(e);
   assert.equal(r.pendienteReclamar, 0);
+  assert.equal(r.reclamadoPendiente, 15.78);
+  // Reclamar no cambia el saldo: el dinero aun no ha llegado.
+  assert.equal(r.saldo, 0);
   assert.equal(r.filas[0].reclamada, "2026-09-29");
   // La marca sobrevive a la copia de seguridad / sincronizacion.
   assert.equal(importarEstado(JSON.stringify(e)).estado.nominas[0].reclamada, "2026-09-29");
