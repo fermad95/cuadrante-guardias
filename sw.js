@@ -64,7 +64,11 @@ async function pagina(ev, req) {
   const guardada = () => caches.match(req).then((r) => r || caches.match("./index.html"));
   // Solo se guarda una respuesta buena: una pagina de error del servidor no
   // debe sustituir a la copia que funciona.
-  const deRed = fetch(req).then((resp) => {
+  // "no-cache": se pregunta al servidor aunque el navegador tenga la pagina
+  // guardada. GitHub Pages deja guardarla 10 min, y sin esto una version recien
+  // publicada no llegaba hasta que caducaba, por mucho que se cerrara la app.
+  // Si no ha cambiado, el servidor contesta 304 y no se descarga nada.
+  const deRed = fetch(req, { cache: "no-cache" }).then((resp) => {
     if (resp.ok) {
       const copia = resp.clone();
       ev.waitUntil(caches.open(CACHE).then((c) => c.put("./index.html", copia)));
