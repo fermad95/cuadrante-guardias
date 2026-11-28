@@ -449,202 +449,267 @@ body.con-intro { overflow: hidden; }
 .guia li { margin: .35rem 0; }
 
 /* ---------------------------------------------------------------
-   Tema La Habana. Fachadas coloniales al sol: cal crema de fondo,
-   turquesa, rosa, ocre y el azul del Malecon. Rotulo de neon en
-   Pacifico, texto en Josefin Sans (geometrica de aire art deco) y
-   suelo de losa hidraulica muy tenue. Sin logotipos ni marcas.
+   Tema La Habana. La bandera de Cuba manda: azul de las franjas,
+   rojo del triangulo y la estrella solitaria. Fondo de noche
+   caribena con estrellas y palmas reales, tarjetas blancas con
+   banda de bandera, rotulo en Lobster (letrero de los cincuenta)
+   y texto en Josefin Sans. Todo dibujado en CSS/SVG, sin imagenes.
    --------------------------------------------------------------- */
 :root[data-tema="habana"] {
   color-scheme: light;
-  --fondo: #f2e6cf;
-  --superficie: #fbf4e6;
-  --superficie-alta: #fffaf0;
-  --borde: #dfcba6;
-  --borde-sutil: #eadbbd;
-  --texto: #2f2118;
-  --tenue: #765f48;
-  --laborable: #0b7c75;  /* turquesa de fachada */
-  --sdf: #965e04;        /* ocre amarillo */
-  --especial: #c8325f;   /* rosa colonial */
-  --acento: #1b5a8c;     /* azul del Malecon */
-  --peligro: #b8322a;
-  --celda: #f8efdc;
-  --rosa-neon: #e2457a;
+  --fondo: #0a2259;
+  --superficie: #fffdf8;
+  --superficie-alta: #ffffff;
+  --borde: #d6dcea;
+  --borde-sutil: #e7ebf3;
+  --texto: #13203f;
+  --tenue: #56617a;
+  --laborable: #00808a;  /* turquesa del Caribe */
+  --sdf: #a86f00;        /* amarillo de sol, oscurecido para leerse */
+  --especial: #cf142b;   /* rojo de la bandera */
+  --acento: #002a8f;     /* azul de la bandera */
+  --peligro: #cf142b;
+  --celda: #f4f6fb;
+  --rojo-cu: #cf142b;
+  --azul-cu: #002a8f;
+  --sol-cu: #ffd23f;
   --sans: "Josefin Sans", "Futura", "Century Gothic", "Segoe UI", system-ui, sans-serif;
   --serif: "Josefin Sans", "Futura", "Century Gothic", "Segoe UI", system-ui, sans-serif;
-  --rotulo: Pacifico, "Brush Script MT", cursive;
+  --rotulo: Lobster, "Brush Script MT", cursive;
+  --banda-cu:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 8' preserveAspectRatio='none'%3E%3Cpath d='M0 0l18 4L0 8z' fill='%23CF142B'/%3E%3C/svg%3E") top left / 30px 10px no-repeat,
+    linear-gradient(180deg, var(--azul-cu) 0 2px, #fff 2px 4px, var(--azul-cu) 4px 6px, #fff 6px 8px, var(--azul-cu) 8px 10px) top / 100% 10px no-repeat;
 }
 
-/* Franja de fachadas arriba y losa hidraulica (flor de cuatro petalos) de fondo. */
+/* Noche caribena: estrellas solitarias, un halo azul y dos palmas reales. */
 :root[data-tema="habana"] body {
   background-color: var(--fondo);
   background-image:
-    linear-gradient(90deg,
-      #e9849f 0 16.6%, #f2c14e 0 33.3%, #3fb8af 0 50%,
-      #2f6fa3 0 66.6%, #f08a5d 0 83.3%, #8cc08a 0),
-    radial-gradient(circle at 50% 50%, rgba(11,124,117,.06) 0 9px, transparent 10px),
-    radial-gradient(circle at 0 0, rgba(200,50,95,.045) 0 14px, transparent 15px),
-    radial-gradient(circle at 100% 0, rgba(200,50,95,.045) 0 14px, transparent 15px),
-    radial-gradient(circle at 0 100%, rgba(200,50,95,.045) 0 14px, transparent 15px),
-    radial-gradient(circle at 100% 100%, rgba(200,50,95,.045) 0 14px, transparent 15px),
-    conic-gradient(from 45deg at 50% 50%, rgba(169,108,6,.035) 0 25%, transparent 0 50%, rgba(169,108,6,.035) 0 75%, transparent 0);
-  background-size: 100% 6px, 56px 56px, 56px 56px, 56px 56px, 56px 56px, 56px 56px, 56px 56px;
-  background-repeat: no-repeat, repeat, repeat, repeat, repeat, repeat, repeat;
-  background-position: top left, 0 6px, 0 6px, 0 6px, 0 6px, 0 6px, 0 6px;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 230'%3E%3Cg%3E%3Cpath d='M57 230C55 180 50 130 57 74L63 74C58 130 64 180 67 230Z M60 72C42 56 22 56 2 70C20 62 40 63 59 76Z M60 72C78 54 98 54 118 68C100 61 80 63 61 76Z M60 70C50 46 32 32 10 28C30 38 46 50 57 73Z M60 70C70 46 88 32 110 28C90 38 74 50 63 73Z M60 70C58 46 62 24 72 6C66 28 64 48 62 71Z M60 70C56 46 48 26 36 10C44 30 52 48 58 71Z M59 76C44 84 33 98 26 116C37 101 48 90 60 79Z M61 76C76 84 87 98 94 116C83 101 72 90 60 79Z M54 80a4.5 4.5 0 1 0 0.1 0Z M64 81a4.5 4.5 0 1 0 0.1 0Z M59 86a4 4 0 1 0 0.1 0Z' fill='%230e4d35'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 230'%3E%3Cg transform='translate(120 0) scale(-1 1)'%3E%3Cpath d='M57 230C55 180 50 130 57 74L63 74C58 130 64 180 67 230Z M60 72C42 56 22 56 2 70C20 62 40 63 59 76Z M60 72C78 54 98 54 118 68C100 61 80 63 61 76Z M60 70C50 46 32 32 10 28C30 38 46 50 57 73Z M60 70C70 46 88 32 110 28C90 38 74 50 63 73Z M60 70C58 46 62 24 72 6C66 28 64 48 62 71Z M60 70C56 46 48 26 36 10C44 30 52 48 58 71Z M59 76C44 84 33 98 26 116C37 101 48 90 60 79Z M61 76C76 84 87 98 94 116C83 101 72 90 60 79Z M54 80a4.5 4.5 0 1 0 0.1 0Z M64 81a4.5 4.5 0 1 0 0.1 0Z M59 86a4 4 0 1 0 0.1 0Z' fill='%230e4d35'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M0 -100L22.3 -30.7L95.1 -30.9L36.1 11.7L58.8 80.9L0 38L-58.8 80.9L-36.1 11.7L-95.1 -30.9L-22.3 -30.7Z' transform='translate(22 30) scale(.05)' fill='%23fff' fill-opacity='.22'/%3E%3Cpath d='M0 -100L22.3 -30.7L95.1 -30.9L36.1 11.7L58.8 80.9L0 38L-58.8 80.9L-36.1 11.7L-95.1 -30.9L-22.3 -30.7Z' transform='translate(84 78) scale(.035)' fill='%23fff' fill-opacity='.16'/%3E%3Ccircle cx='70' cy='18' r='.9' fill='%23fff' fill-opacity='.35'/%3E%3Ccircle cx='14' cy='96' r='.8' fill='%23fff' fill-opacity='.3'/%3E%3Ccircle cx='104' cy='40' r='.7' fill='%23fff' fill-opacity='.3'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% -10%, rgba(64,120,255,.35), transparent 60%),
+    linear-gradient(#0a2259, #071a45);
+  background-size: 170px auto, 150px auto, 120px 120px, 100% 100%, 100% 100%;
+  background-position: left -38px bottom -6px, right -34px bottom -6px, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
   font-size: 15.5px;
 }
 
+/* Cabecera: la bandera ondeando en lugar del logo. */
+:root[data-tema="habana"] .logo-app { display: none; }
+:root[data-tema="habana"] .marca-grupo { align-items: center; gap: .8rem; }
+:root[data-tema="habana"] .marca-grupo::before {
+  content: ""; flex-shrink: 0; width: 3.6rem; height: 1.8rem; border-radius: 3px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 15'%3E%3Crect width='30' height='15' fill='%23002A8F'/%3E%3Cpath d='M0 3h30v3H0zM0 9h30v3H0z' fill='%23fff'/%3E%3Cpath d='M0 0l13 7.5L0 15z' fill='%23CF142B'/%3E%3Cpath d='M4.33 5.15L4.86 6.77L6.56 6.77L5.19 7.78L5.71 9.40L4.33 8.40L2.95 9.40L3.47 7.78L2.10 6.77L3.80 6.77Z' fill='%23fff'/%3E%3C/svg%3E") center / cover no-repeat;
+  box-shadow: 0 4px 12px -3px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.25);
+  transform-origin: 0 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-tema="habana"] .marca-grupo::before { animation: cuOndea 3.2s ease-in-out infinite; }
+}
+@keyframes cuOndea {
+  0%, 100% { transform: perspective(120px) rotateY(0deg) skewY(0deg); }
+  50%      { transform: perspective(120px) rotateY(-14deg) skewY(-2deg); }
+}
 :root[data-tema="habana"] h1.marca {
   font-family: var(--rotulo); font-weight: 400;
-  font-size: 2.15rem; line-height: 1.15; letter-spacing: 0;
-  color: var(--rosa-neon);
-  text-shadow: 2px 2px 0 #3fb8af, 0 0 14px rgba(226,69,122,.25);
+  font-size: 2.3rem; line-height: 1.1; letter-spacing: .01em;
+  color: #fff;
+  text-shadow: 3px 3px 0 var(--rojo-cu), 0 0 22px rgba(120,160,255,.35);
 }
 :root[data-tema="habana"] .submarca {
-  font-family: var(--sans); font-weight: 600;
-  text-transform: uppercase; letter-spacing: .2em; font-size: 10.5px;
-  color: var(--acento);
+  font-family: var(--sans); font-weight: 700; color: var(--sol-cu);
+  text-transform: uppercase; letter-spacing: .2em; font-size: 10.5px; margin-top: .3rem;
+}
+:root[data-tema="habana"] .engranaje {
+  background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.35); color: #fff;
+}
+:root[data-tema="habana"] .engranaje:hover { background: rgba(255,255,255,.22); border-color: #fff; }
+
+/* Pestanas: blancas, la activa en rojo bandera. */
+:root[data-tema="habana"] .pestanas {
+  background: #fff; border-color: transparent;
+  box-shadow: 0 8px 20px -12px rgba(0,0,0,.6);
+}
+:root[data-tema="habana"] .pestanas button {
+  text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--azul-cu);
+}
+:root[data-tema="habana"] .pestanas button.activo { background: var(--rojo-cu); color: #fff; }
+
+/* Tarjetas blancas con la banda de la bandera arriba. */
+:root[data-tema="habana"] .tarjeta,
+:root[data-tema="habana"] #modal .caja {
+  background: var(--banda-cu), var(--superficie);
+  border-color: transparent; padding-top: 1.6rem;
+  box-shadow: 0 14px 30px -18px rgba(0,0,0,.75);
+}
+:root[data-tema="habana"] #modal .caja { background: var(--banda-cu), var(--superficie-alta); }
+:root[data-tema="habana"] #modal { background: rgba(4,14,40,.66); }
+
+:root[data-tema="habana"] .etiqueta {
+  color: var(--rojo-cu); font-weight: 700; letter-spacing: .16em;
+}
+:root[data-tema="habana"] .etiqueta-campo {
+  text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--azul-cu);
 }
 :root[data-tema="habana"] .mes-titulo,
 :root[data-tema="habana"] .modal-fecha {
-  font-family: var(--rotulo); font-weight: 400; font-size: 1.45rem;
-  color: var(--acento);
+  font-family: var(--rotulo); font-weight: 400; font-size: 1.6rem;
+  color: var(--azul-cu); letter-spacing: .01em;
 }
-:root[data-tema="habana"] .mes-anio { color: var(--especial); }
-:root[data-tema="habana"] .etiqueta {
-  color: var(--laborable); font-weight: 700; letter-spacing: .16em;
-}
-:root[data-tema="habana"] .pestanas button,
-:root[data-tema="habana"] .etiqueta-campo {
-  text-transform: uppercase; letter-spacing: .1em; font-weight: 700;
-}
-:root[data-tema="habana"] .pestanas { background: var(--superficie-alta); }
-:root[data-tema="habana"] .pestanas button.activo { color: #fffaf0; }
+:root[data-tema="habana"] .mes-anio { color: var(--rojo-cu); }
 :root[data-tema="habana"] .cabecera-semana {
-  font-family: var(--sans); font-weight: 700; letter-spacing: .12em; color: var(--especial);
+  font-family: var(--sans); font-weight: 700; letter-spacing: .12em; color: var(--azul-cu);
 }
 
-/* Cada tarjeta lleva el color de una fachada distinta en el alero. */
-:root[data-tema="habana"] .tarjeta {
-  border-top: 4px solid #3fb8af;
-  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 10px 22px -16px rgba(90,55,20,.45);
-}
-:root[data-tema="habana"] .tarjeta:nth-of-type(4n+2) { border-top-color: #e9849f; }
-:root[data-tema="habana"] .tarjeta:nth-of-type(4n+3) { border-top-color: #f2c14e; }
-:root[data-tema="habana"] .tarjeta:nth-of-type(4n+4) { border-top-color: #2f6fa3; }
-
-:root[data-tema="habana"] .dia { border-radius: 12px; }
-:root[data-tema="habana"] .dia .num { font-weight: 600; }
+/* Calendario: celdas claras, colores vivos y la estrella solitaria en hoy. */
+:root[data-tema="habana"] .dia { border-radius: 12px; position: relative; }
+:root[data-tema="habana"] .dia .num { font-weight: 700; }
+:root[data-tema="habana"] .dia.laborable { background: color-mix(in srgb, var(--laborable) 13%, #fff); }
+:root[data-tema="habana"] .dia.sdf { background: color-mix(in srgb, var(--sol-cu) 30%, #fff); }
+:root[data-tema="habana"] .dia.especial { background: color-mix(in srgb, var(--especial) 12%, #fff); }
 :root[data-tema="habana"] .dia.hoy {
-  box-shadow: 0 0 0 1px var(--acento) inset, 0 3px 10px -4px rgba(27,90,140,.55);
+  border-color: var(--rojo-cu);
+  box-shadow: 0 0 0 1.5px var(--rojo-cu) inset, 0 4px 12px -5px rgba(207,20,43,.6);
+}
+:root[data-tema="habana"] .dia.hoy .num { color: var(--rojo-cu); }
+:root[data-tema="habana"] .dia.hoy::after {
+  content: "★"; position: absolute; top: 2px; right: 5px;
+  font-size: 10px; line-height: 1; color: var(--rojo-cu);
 }
 
-/* La cifra que importa, como el precio pintado en la pizarra de un paladar. */
+/* La cifra que importa, en letra de letrero. */
 :root[data-tema="habana"] .total.cifra,
 :root[data-tema="habana"] td.cifra.total {
-  font-family: var(--sans); font-weight: 700; font-size: 1.4rem;
-  font-variant-numeric: tabular-nums lining-nums;
-  color: var(--especial);
+  font-family: var(--rotulo); font-weight: 400; font-size: 1.6rem;
+  color: var(--azul-cu);
 }
 :root[data-tema="habana"] button { font-weight: 600; }
-:root[data-tema="habana"] button.primario { color: #fffaf0; }
-:root[data-tema="habana"] #modal { background: rgba(47,33,24,.5); }
-:root[data-tema="habana"] #modal .caja {
-  border-top: 4px solid var(--rosa-neon);
-  box-shadow: 0 24px 60px -20px rgba(60,30,10,.5);
+:root[data-tema="habana"] button.primario { background: var(--rojo-cu); border-color: var(--rojo-cu); color: #fff; }
+:root[data-tema="habana"] button.activo {
+  border-color: var(--azul-cu); color: var(--azul-cu);
+  background: color-mix(in srgb, var(--azul-cu) 10%, #fff);
 }
-
-/* Bienvenida: el texto como una postal escrita a mano. */
+:root[data-tema="habana"] .aviso { border-left-color: var(--rojo-cu); }
+/* Un aviso suelto fuera de tarjeta va sobre el fondo de noche. */
+:root[data-tema="habana"] #vista > .aviso { color: #dfe7ff; }
 :root[data-tema="habana"] .crawl p {
   font-size: 1.02rem; line-height: 1.5;
-  border-left: 3px solid var(--rosa-neon); padding-left: .8rem;
+  border-left: 3px solid var(--rojo-cu); padding-left: .8rem;
 }
 
 /* ---------------------------------------------------------------
-   Intro de La Habana: atardecer en el Malecon. El sol se pone sobre
-   el mar, pasa un coche de los cincuenta y se enciende el rotulo de
-   neon con su parpadeo. Unos diez segundos; se salta igual que la
-   espacial.
+   Intro de La Habana. La bandera se monta franja a franja, entra el
+   triangulo y gira la estrella; se mecen las palmas, pasa un
+   almendron por el Malecon y aparece la bienvenida. Diez segundos;
+   se salta igual que la espacial.
    --------------------------------------------------------------- */
 #intro.intro-habana {
-  background: linear-gradient(#2b1d4f 0%, #6e3474 28%, #d8567a 50%, #f6a04d 64.6%, #16496f 64.6%, #0d2f4d 100%);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M0 -100L22.3 -30.7L95.1 -30.9L36.1 11.7L58.8 80.9L0 38L-58.8 80.9L-36.1 11.7L-95.1 -30.9L-22.3 -30.7Z' transform='translate(22 30) scale(.05)' fill='%23fff' fill-opacity='.22'/%3E%3Cpath d='M0 -100L22.3 -30.7L95.1 -30.9L36.1 11.7L58.8 80.9L0 38L-58.8 80.9L-36.1 11.7L-95.1 -30.9L-22.3 -30.7Z' transform='translate(84 78) scale(.035)' fill='%23fff' fill-opacity='.16'/%3E%3Ccircle cx='70' cy='18' r='.9' fill='%23fff' fill-opacity='.35'/%3E%3Ccircle cx='14' cy='96' r='.8' fill='%23fff' fill-opacity='.3'/%3E%3Ccircle cx='104' cy='40' r='.7' fill='%23fff' fill-opacity='.3'/%3E%3C/svg%3E") 0 0 / 120px 120px,
+    radial-gradient(ellipse at 50% 30%, #17409b, #0a2259 55%, #061638);
 }
 #intro.intro-habana #intro-saltar {
-  border-color: rgba(255,240,230,.45); color: #fde8dc; background: rgba(43,29,79,.35);
+  border-color: rgba(255,255,255,.4); color: #fff; background: rgba(0,0,0,.2);
 }
-.hab-sol {
-  position: absolute; left: 50%; top: 64.6%;
-  width: min(42vmin, 260px); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #fff3b0, #ffc94d 45%, #ff8a3d 75%);
-  box-shadow: 0 0 60px 20px rgba(255,160,70,.45);
-  transform: translate(-50%, -85%);
-  animation: habSol 10s ease-in forwards;
-}
-@keyframes habSol {
-  from { transform: translate(-50%, -85%); }
-  to   { transform: translate(-50%, -30%); }
-}
-/* El mar tapa el sol al ponerse. */
-.hab-mar {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 35.4%;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 7px, rgba(255,190,110,.22) 7px 8px, transparent 8px 15px),
-    linear-gradient(#1b5a8c, #0d2f4d);
-  background-size: 100% 15px, 100% 100%;
-  animation: habOlas 2.2s linear infinite;
-}
-.hab-mar::after {  /* reflejo del sol */
-  content: ""; position: absolute; left: 50%; top: 0; width: min(30vmin, 190px); height: 70%;
+.cu-bandera {
+  position: absolute; left: 50%; top: 9%;
+  width: min(84vw, 520px); aspect-ratio: 2 / 1;
   transform: translateX(-50%);
-  background: repeating-linear-gradient(180deg, rgba(255,214,120,.55) 0 3px, transparent 3px 11px);
-  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent);
+  border-radius: 4px; overflow: hidden;
+  box-shadow: 0 18px 40px -12px rgba(0,0,0,.7);
+  animation: cuBanderaOndea 3s ease-in-out 3s infinite;
 }
-@keyframes habOlas { to { background-position: 0 15px, 0 0; } }
-.hab-ciudad {
-  position: absolute; left: 0; bottom: 38.6%; width: 100%; height: 22%;
-  fill: #2a1638;
+@keyframes cuBanderaOndea {
+  0%, 100% { transform: translateX(-50%) perspective(600px) rotateY(0deg); }
+  50%      { transform: translateX(-50%) perspective(600px) rotateY(-9deg) skewY(-1deg); }
 }
-.hab-malecon {
-  position: absolute; left: 0; right: 0; bottom: 35.4%; height: 3.2%;
-  background: linear-gradient(#e9d2a8, #b99a6c);
-  box-shadow: 0 2px 0 rgba(0,0,0,.25);
+.cu-franja {
+  position: absolute; left: 0; width: 100%; height: 20%;
+  transform: translateX(-102%);
+  animation: cuFranja .55s cubic-bezier(.2,.8,.3,1) forwards;
 }
-.hab-coche {
-  position: absolute; bottom: 38.4%; left: 0; width: clamp(90px, 22vw, 150px);
-  transform: translateX(-40vw);
-  animation: habCoche 6.5s cubic-bezier(.35,.1,.4,1) .6s forwards;
+.cu-franja:nth-child(1) { top: 0;   background: var(--azul-cu, #002a8f); animation-delay: .2s; }
+.cu-franja:nth-child(2) { top: 20%; background: #fff;                    animation-delay: .32s; }
+.cu-franja:nth-child(3) { top: 40%; background: var(--azul-cu, #002a8f); animation-delay: .44s; }
+.cu-franja:nth-child(4) { top: 60%; background: #fff;                    animation-delay: .56s; }
+.cu-franja:nth-child(5) { top: 80%; background: var(--azul-cu, #002a8f); animation-delay: .68s; }
+@keyframes cuFranja { to { transform: translateX(0); } }
+.cu-triangulo {
+  position: absolute; left: 0; top: 0; height: 100%; width: 43.3%;
+  background: #cf142b;
+  clip-path: polygon(0 0, 0 50%, 0 100%);
+  animation: cuTriangulo .6s ease-out 1.3s forwards;
 }
-@keyframes habCoche { from { transform: translateX(-40vw); } to { transform: translateX(130vw); } }
-.hab-rotulo {
-  position: absolute; left: 0; right: 0; top: 12%; text-align: center; z-index: 2;
-  padding: 0 1rem;
+@keyframes cuTriangulo { to { clip-path: polygon(0 0, 100% 50%, 0 100%); } }
+.cu-estrella {
+  position: absolute; left: 14.4%; top: 50%; width: 15.5%;
+  fill: #fff; transform: translate(-50%, -50%) scale(0) rotate(-180deg);
+  animation: cuEstrella .8s cubic-bezier(.3,1.6,.5,1) 1.9s forwards;
+  filter: drop-shadow(0 0 6px rgba(255,255,255,.6));
 }
-.hab-neon {
+@keyframes cuEstrella { to { transform: translate(-50%, -50%) scale(1) rotate(0deg); } }
+
+.cu-rotulo {
+  position: absolute; left: 0; right: 0; top: calc(9% + min(42vw, 260px) + 4%);
+  text-align: center; padding: 0 1rem; z-index: 2;
+}
+.cu-titulo {
   display: inline-block;
-  font-family: Pacifico, "Brush Script MT", cursive;
-  font-size: clamp(3rem, 15vw, 6.2rem); line-height: 1.15;
-  color: #fff0f5; opacity: .12;
-  animation: habNeon 2.6s steps(1, end) 1.2s forwards;
+  font-family: Lobster, "Brush Script MT", cursive;
+  font-size: clamp(2.1rem, 10vw, 4rem); line-height: 1.1; color: #fff;
+  text-shadow: 3px 3px 0 #cf142b, 0 0 30px rgba(255,255,255,.25);
+  opacity: 0; transform: scale(.5);
+  animation: cuPop .7s cubic-bezier(.3,1.5,.5,1) 2.9s forwards;
 }
-@keyframes habNeon {
-  0%   { opacity: .9; text-shadow: 0 0 6px #ff5c93, 0 0 18px #ff2d78, 0 0 40px #ff2d78; }
-  8%   { opacity: .15; text-shadow: none; }
-  14%  { opacity: 1; text-shadow: 0 0 6px #ff5c93, 0 0 18px #ff2d78, 0 0 40px #ff2d78; }
-  22%  { opacity: .2; text-shadow: none; }
-  26%, 100% { opacity: 1; text-shadow: 0 0 6px #ff5c93, 0 0 20px #ff2d78, 0 0 46px #ff2d78, 0 0 80px rgba(255,45,120,.6); }
-}
-.hab-sub {
-  margin: .4rem 0 0; color: #7ff0e6;
+@keyframes cuPop { to { opacity: 1; transform: scale(1); } }
+.cu-sub {
+  margin: .6rem 0 0; color: #ffd23f;
   font-family: "Josefin Sans", "Century Gothic", sans-serif; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .3em; font-size: clamp(.7rem, 2.6vw, .95rem);
-  text-shadow: 0 0 8px rgba(63,232,215,.8);
-  opacity: 0; animation: habAparece 1s ease-out 3.6s forwards;
+  text-transform: uppercase; letter-spacing: .28em; font-size: clamp(.72rem, 2.8vw, .95rem);
+  opacity: 0; animation: cuAparece .8s ease-out 3.7s forwards;
 }
-.hab-lema {
-  position: absolute; left: 0; right: 0; bottom: 9%; z-index: 2;
-  width: min(86%, 520px); margin: 0 auto; text-align: center;
-  color: #fde8dc; font-family: "Josefin Sans", "Century Gothic", sans-serif;
-  font-size: clamp(.95rem, 3.4vw, 1.15rem); line-height: 1.5;
-  opacity: 0; animation: habAparece 1.2s ease-out 4.6s forwards;
+.cu-lema {
+  margin: 1rem auto 0; width: min(88%, 480px);
+  color: #e6ecff; font-family: "Josefin Sans", "Century Gothic", sans-serif;
+  font-size: clamp(.95rem, 3.4vw, 1.12rem); line-height: 1.5;
+  opacity: 0; animation: cuAparece 1s ease-out 4.5s forwards;
 }
-@keyframes habAparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.cu-lema b { color: #ffd23f; }
+@keyframes cuAparece { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Malecon abajo, con el mar detras y las palmas en las esquinas. */
+.cu-mar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 15%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 8px, rgba(255,255,255,.12) 8px 9px, transparent 9px 16px),
+    linear-gradient(#0f5f9e, #083a66);
+  background-size: 100% 16px, 100% 100%;
+  animation: cuOlas 2.4s linear infinite;
+}
+@keyframes cuOlas { to { background-position: 0 16px, 0 0; } }
+.cu-malecon {
+  position: absolute; left: 0; right: 0; bottom: 15%; height: 2.6%;
+  background: linear-gradient(#efe0bf, #c4a676);
+  box-shadow: 0 3px 0 rgba(0,0,0,.3);
+}
+.cu-coche {
+  position: absolute; bottom: calc(17.6% - 2px); left: 0; z-index: 1;
+  width: clamp(110px, 26vw, 170px);
+  transform: translateX(-45vw);
+  animation: cuCoche 6.8s cubic-bezier(.35,.1,.45,1) 1s forwards;
+}
+@keyframes cuCoche { from { transform: translateX(-45vw); } to { transform: translateX(130vw); } }
+.cu-palma {
+  position: absolute; bottom: 14%; width: clamp(110px, 28vw, 190px); z-index: 1;
+  transform-origin: 50% 100%;
+  animation: cuMece 3.4s ease-in-out infinite alternate;
+}
+.cu-palma.izq { left: -3%; }
+.cu-palma.der { right: -3%; animation-delay: -1.7s; }
+@keyframes cuMece { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+
+.cu-palma svg { display: block; width: 100%; height: auto; }
+.cu-palma.der svg { transform: scaleX(-1); }

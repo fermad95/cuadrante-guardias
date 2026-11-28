@@ -85,32 +85,37 @@ function aplicarTema(tema) {
   if (meta) meta.content = COLOR_BARRA[tema] || "#05070d";
 }
 
-// Atardecer en el Malecon: silueta de ciudad generica, un coche de los
-// cincuenta y el rotulo de neon. Todo dibujado aqui, sin imagenes.
+// La bandera de Cuba se monta franja a franja, palmas reales, un almendron
+// por el Malecon y la bienvenida. Todo dibujado aqui, sin imagenes.
+const PALMA_SVG = `<svg viewBox="0 0 120 230" aria-hidden="true"><path fill="#1a6b45" d="M57 230C55 180 50 130 57 74L63 74C58 130 64 180 67 230Z M60 72C42 56 22 56 2 70C20 62 40 63 59 76Z M60 72C78 54 98 54 118 68C100 61 80 63 61 76Z M60 70C50 46 32 32 10 28C30 38 46 50 57 73Z M60 70C70 46 88 32 110 28C90 38 74 50 63 73Z M60 70C58 46 62 24 72 6C66 28 64 48 62 71Z M60 70C56 46 48 26 36 10C44 30 52 48 58 71Z M59 76C44 84 33 98 26 116C37 101 48 90 60 79Z M61 76C76 84 87 98 94 116C83 101 72 90 60 79Z M54 80a4.5 4.5 0 1 0 0.1 0Z M64 81a4.5 4.5 0 1 0 0.1 0Z M59 86a4 4 0 1 0 0.1 0Z"/></svg>`;
 const INTRO_HABANA = `
   <button id="intro-saltar">Saltar ▸</button>
-  <div class="hab-sol"></div>
-  <svg class="hab-ciudad" viewBox="0 0 400 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 100V60h20V48h14v12h14V40h22v15h12V30h4v-8h4v8h4v25h16V45h22v17h18V38q20-26 40 0v24h15V50h23V30h16v20h18v8h18V42h20v14h18V35h4V25h4v10h4v21h20V46h22v14h28v40z"/>
-  </svg>
-  <div class="hab-malecon"></div>
-  <svg class="hab-coche" viewBox="0 0 160 56" aria-hidden="true">
-    <path d="M10 26l-6-8 14 7z" fill="#e2457a"/>
-    <path d="M6 42q-3-12 12-14l26-2q12-14 32-14h28q14 1 22 14l22 2q12 2 10 14z" fill="#3fd0c4"/>
-    <path d="M50 26q10-11 26-11h26q11 1 18 11z" fill="#fff4dc"/>
-    <path d="M55 25q8-8 20-8h10v8zm34 0v-8h12q9 1 14 8z" fill="#2b1d4f" opacity=".75"/>
-    <path d="M10 34h144" stroke="#f4f1ea" stroke-width="2"/>
-    <circle cx="153" cy="33" r="3" fill="#ffe27a"/>
-    <circle cx="38" cy="43" r="9" fill="#1a1020"/><circle cx="38" cy="43" r="4" fill="#d9d9d9"/>
-    <circle cx="124" cy="43" r="9" fill="#1a1020"/><circle cx="124" cy="43" r="4" fill="#d9d9d9"/>
-  </svg>
-  <div class="hab-mar"></div>
-  <div class="hab-rotulo">
-    <span class="hab-neon">Cuadrante</span>
-    <p class="hab-sub">Guardias MIR · Malecón</p>
+  <div class="cu-bandera" aria-hidden="true">
+    <i class="cu-franja"></i><i class="cu-franja"></i><i class="cu-franja"></i><i class="cu-franja"></i><i class="cu-franja"></i>
+    <i class="cu-triangulo"></i>
+    <svg class="cu-estrella" viewBox="-100 -100 200 190"><path d="M0 -100L22.3 -30.7L95.1 -30.9L36.1 11.7L58.8 80.9L0 38L-58.8 80.9L-36.1 11.7L-95.1 -30.9L-22.3 -30.7Z"/></svg>
   </div>
-  <p class="hab-lema">Cae la tarde sobre el Malecón. El residente sale de la guardia,
-    se sienta en el muro y echa cuentas: cada hora, cada festivo, cada centavo.</p>`;
+  <div class="cu-rotulo">
+    <span class="cu-titulo">¡Bienvenido a&nbsp;La&nbsp;Habana!</span>
+    <p class="cu-sub">Cuadrante · Guardias MIR</p>
+    <p class="cu-lema">Entre son y guardias, aquí se cuentan las horas, los festivos
+      y hasta el último centavo. <b>¡Azúcar!</b></p>
+  </div>
+  <div class="cu-mar"></div>
+  <div class="cu-malecon"></div>
+  <div class="cu-palma izq">${PALMA_SVG}</div>
+  <div class="cu-palma der">${PALMA_SVG}</div>
+  <svg class="cu-coche" viewBox="0 0 170 60" aria-hidden="true">
+    <path d="M8 27l-7-10 17 8z" fill="#cf142b"/>
+    <path d="M5 44q-3-13 13-15l28-2q13-15 34-15h30q15 1 24 15l24 2q12 2 10 15z" fill="#e3263b"/>
+    <path d="M52 27q11-12 28-12h28q12 1 19 12z" fill="#fff7e6"/>
+    <path d="M58 26q8-8 21-8h11v8zm36 0v-8h13q10 1 15 8z" fill="#0a2259" opacity=".8"/>
+    <path d="M8 36h152" stroke="#f5f5f5" stroke-width="2.4"/>
+    <rect x="150" y="38" width="16" height="4" rx="2" fill="#e0e0e0"/>
+    <circle cx="162" cy="34" r="3.2" fill="#ffe27a"/>
+    <circle cx="40" cy="46" r="10" fill="#151515"/><circle cx="40" cy="46" r="5" fill="#f2f2f2"/><circle cx="40" cy="46" r="2" fill="#cf142b"/>
+    <circle cx="132" cy="46" r="10" fill="#151515"/><circle cx="132" cy="46" r="5" fill="#f2f2f2"/><circle cx="132" cy="46" r="2" fill="#cf142b"/>
+  </svg>`;
 
 function hoyISO() {
   const d = new Date();
