@@ -1,5 +1,7 @@
 // src/estado.js
 import { festivosDerivados, localesComoEspecial } from "./festivos.js";
+import { repararNomina } from "./nomina-pdf.js";
+import { retribucionesDe, anioResidenciaEn } from "./tarifas.js";
 
 // Prefijo distinto del original ("cuadrante_v6"): esta copia vive en
 // fermad95.github.io/cuadrante-guardias/, que comparte origen (y por tanto
@@ -65,6 +67,16 @@ function guardiaValida(fecha, g) {
   return ES_FECHA.test(fecha) && g && typeof g === "object"
     && typeof g.horas === "number" && g.horas > 0 && g.horas <= 48
     && (g.inicio === undefined || ES_HORA.test(g.inicio));
+}
+
+// Repara las nominas guardadas por versiones anteriores del lector de PDF
+// (ver repararNomina). Va en la carga y en la importacion, asi se corrige
+// sola en cada dispositivo aunque no sincronice.
+function repararNominas(nominas, config) {
+  return nominas.map((n) => {
+    const anio = anioResidenciaEn(`${n.periodo}-15`, config.inicioResidencia);
+    return repararNomina(n, retribucionesDe(config).guardias[anio] || {});
+  });
 }
 
 function nominaValida(n) {
@@ -174,7 +186,7 @@ export function importarEstado(texto) {
       config,
       guardias,
       festivos,
-      nominas,
+      nominas: repararNominas(nominas, config),
       version: 6,
     },
   };
@@ -230,13 +242,14 @@ export function normalizar(dato) {
   const mapa = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
   const festivos = Object.fromEntries(Object.entries(mapa(dato.festivos)).filter(([f, x]) => festivoValido(f, x)));
   const yaEspeciales = dato.config && dato.config.localesEspeciales === true;
+  const config = sanearConfig(dato.config);
   return {
     ...inicial,
     ...dato,
-    config: sanearConfig(dato.config),
+    config,
     guardias: Object.fromEntries(Object.entries(mapa(dato.guardias)).filter(([f, g]) => guardiaValida(f, g))),
     festivos: yaEspeciales ? festivos : localesComoEspecial(festivos),
-    nominas: (Array.isArray(dato.nominas) ? dato.nominas : []).filter(nominaValida),
+    nominas: repararNominas((Array.isArray(dato.nominas) ? dato.nominas : []).filter(nominaValida), config),
     actualizadoEn: Number(dato.actualizadoEn) || 0,
   };
 }

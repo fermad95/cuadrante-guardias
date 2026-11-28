@@ -123,7 +123,7 @@ function leerImportesUnitarios(lineas) {
 
 // Qué es cada concepto se decide por su nombre, no por la clave. Lo que no
 // se reconoce no se clasifica a ciegas: queda en "otros" y se avisa.
-function clasificarDevengo(nombre) {
+export function clasificarDevengo(nombre) {
   const n = nombre.toUpperCase();
   if (/PRORRATA/.test(n) && /VAC/.test(n)) {
     return { tipo: "prorrata", dia: /SB-?DM-?FE/.test(n) ? "sdf" : "laborable" };
@@ -281,4 +281,40 @@ export function parsearNomina(texto) {
   const nomina = { periodo, clase, bruto, neto, cotizacion, irpf };
   if (desglose) nomina.desglose = desglose;
   return { nomina, avisos };
+}
+
+// Una nomina leida con una version anterior del lector puede llevar en
+// "otros" un concepto de guardia que entonces no se conocia (el caso real:
+// JOR.COMPL.F.ESPECIAL antes del 01/11/2026). Asi guardada, el contraste con
+// el calendario da una diferencia falsa (horas "que no te pagaron" que si te
+// pagaron). Aqui se pasa a guardias con sus horas. `preciosTabla` es la tarifa
+// de la app para ese anio de residencia: se usa si la nomina no trae el precio.
+// Si las horas no salen enteras, no se toca nada: mejor el aviso que inventar.
+export function repararNomina(n, preciosTabla = {}) {
+  const d = n && n.desglose;
+  if (!n || n.clase !== "guardias" || !d || !Array.isArray(d.otros) || d.otros.length === 0) return n;
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const horas = d.horas && typeof d.horas === "object" ? { ...d.horas } : null;
+  const precios = d.precios && typeof d.precios === "object" ? { ...d.precios } : {};
+  let guardias = Number(d.guardias) || 0;
+  const quedan = [];
+  for (const o of d.otros) {
+    const c = o && typeof o.nombre === "string" ? clasificarDevengo(o.nombre) : { tipo: "otro" };
+    const importe = Number(o && o.importe);
+    const precio = Number(precios[c.dia]) > 0 ? Number(precios[c.dia]) : Number(preciosTabla[c.dia]);
+    const h = precio > 0 ? importe / precio : NaN;
+    if (c.tipo !== "guardia" || !(importe > 0) || !(Math.round(h) > 0 && Math.abs(importe - Math.round(h) * precio) <= 0.02)) {
+      quedan.push(o);
+      continue;
+    }
+    guardias = r2(guardias + importe);
+    precios[c.dia] = precio;
+    if (horas) horas[c.dia] = r2((Number(horas[c.dia]) || 0) + Math.round(h));
+  }
+  if (quedan.length === d.otros.length) return n;
+  const desglose = { ...d, guardias, precios };
+  if (horas) desglose.horas = horas;
+  if (quedan.length) desglose.otros = quedan;
+  else delete desglose.otros;
+  return { ...n, desglose };
 }

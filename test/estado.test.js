@@ -181,3 +181,56 @@ test("cargar descarta lo estropeado del almacenamiento en vez de quedarse en bla
   assert.equal(e.actualizadoEn, 0);
   assert.ok(resumenMes("2026-10", e).bruto > 0);
 });
+
+// Caso real (28/11/2026): la complementaria de septiembre leida con el lector
+// anterior al 01/11 dejo la fiesta local en "otros" y la app decia que el SAS
+// debia 450,24 EUR (16 h de festivo especial) que si habia pagado.
+const NOMINA_SEPT_LECTOR_VIEJO = {
+  periodo: "2026-09", clase: "guardias", bruto: 1784.94, neto: 1505.79, cotizacion: 0, irpf: 0,
+  reclamada: "2026-11-28",
+  desglose: {
+    liquidacion: { desde: "2026-09-01", hasta: "2026-09-30" },
+    horas: { laborable: 50, sdf: 40, especial: 0 },
+    precios: { laborable: 14.07, sdf: 15.78 },
+    guardias: 1334.7,
+    otros: [{ nombre: "JOR.COMPL.F.ESPECIAL", importe: 450.24 }],
+  },
+};
+
+test("una nomina del lector viejo con la fiesta local en 'otros' se repara al cargar y al importar", async () => {
+  const { diferenciasConSAS } = await import("../src/nomina.js");
+  const dato = {
+    ...estadoInicial(),
+    config: { ...estadoInicial().config, inicioResidencia: "2026-05-27", localesEspeciales: true },
+    guardias: {
+      "2026-09-06": { horas: 23, inicio: "09:00" }, "2026-09-08": { horas: 24, inicio: "09:00" },
+      "2026-09-15": { horas: 17, inicio: "15:00" }, "2026-09-19": { horas: 24, inicio: "09:00" },
+      "2026-09-24": { horas: 17, inicio: "15:00" },
+    },
+    festivos: { "2026-09-08": { clase: "especial", nombre: "Ntra. Sra. de la Fuensanta" } },
+    nominas: [NOMINA_SEPT_LECTOR_VIEJO],
+  };
+  const almacen = new Map();
+  const mem = { getItem: (k) => (almacen.has(k) ? almacen.get(k) : null), setItem: (k, v) => almacen.set(k, v) };
+  mem.setItem(CLAVE, JSON.stringify(dato));
+  for (const estado of [cargar(mem), importarEstado(JSON.stringify(dato)).estado]) {
+    const n = estado.nominas[0];
+    assert.deepEqual(n.desglose.horas, { laborable: 50, sdf: 40, especial: 16 });
+    assert.equal(n.desglose.guardias, 1784.94);
+    assert.equal(n.desglose.precios.especial, 28.14);
+    assert.equal(n.desglose.otros, undefined);
+    assert.deepEqual(diferenciasConSAS(estado).filas, []);
+  }
+});
+
+test("reparar no toca conceptos desconocidos ni horas que no salen enteras", async () => {
+  const { repararNomina } = await import("../src/nomina-pdf.js");
+  const raro = { ...NOMINA_SEPT_LECTOR_VIEJO, desglose: { ...NOMINA_SEPT_LECTOR_VIEJO.desglose,
+    otros: [{ nombre: "PLUS RARO", importe: 10 }] } };
+  assert.equal(repararNomina(raro, { especial: 28.14 }), raro);
+  const partidas = { ...NOMINA_SEPT_LECTOR_VIEJO, desglose: { ...NOMINA_SEPT_LECTOR_VIEJO.desglose,
+    otros: [{ nombre: "JOR.COMPL.F.ESPECIAL", importe: 450 }] } };
+  assert.equal(repararNomina(partidas, { especial: 28.14 }), partidas);
+  const base = { ...NOMINA_SEPT_LECTOR_VIEJO, clase: "base" };
+  assert.equal(repararNomina(base, { especial: 28.14 }), base);
+});
