@@ -11,6 +11,9 @@ export const CLAVE = "cuadrante_guardias_v6";
 export const CLAVE_V5 = "cuadrante_guardias_v5";
 export const CLAVE_PREVIO = "cuadrante_guardias_v6_previo";
 
+// Aspectos de la app. El tema es de cada dispositivo: no se sincroniza ni se importa.
+export const TEMAS = ["sobrio", "espacial", "habana"];
+
 export function estadoInicial() {
   return {
     version: 6,
@@ -24,7 +27,7 @@ export function estadoInicial() {
       retribuciones: null,
       // Ya se han pasado las fiestas locales a festivo especial (ver festivos.js).
       localesEspeciales: true,
-      tema: "espacial", // "sobrio" | "espacial"
+      tema: "espacial", // uno de TEMAS
     },
     guardias: {},
     festivos: {},
@@ -111,7 +114,7 @@ export function sanearConfig(config) {
       && c.lugares.every((l) => l && typeof l.sigla === "string" && typeof l.nombre === "string"))) {
     delete c.lugares;
   }
-  if (c.tema !== "sobrio" && c.tema !== "espacial") c.tema = inicial.tema;
+  if (!TEMAS.includes(c.tema)) c.tema = inicial.tema;
   return c;
 }
 

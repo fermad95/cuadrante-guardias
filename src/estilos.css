@@ -77,6 +77,7 @@ h1.marca {
   font-weight: 500; text-transform: capitalize;
 }
 .pestanas button.activo { color: var(--fondo); background: var(--acento); }
+.pestanas[hidden] { display: none; }
 
 /* Tarjetas */
 .tarjeta {
@@ -446,3 +447,204 @@ body.con-intro { overflow: hidden; }
 .guia summary { cursor: pointer; font-weight: 700; }
 .guia ol { margin: .6rem 0 0; padding-left: 1.2rem; line-height: 1.5; font-size: 13.5px; }
 .guia li { margin: .35rem 0; }
+
+/* ---------------------------------------------------------------
+   Tema La Habana. Fachadas coloniales al sol: cal crema de fondo,
+   turquesa, rosa, ocre y el azul del Malecon. Rotulo de neon en
+   Pacifico, texto en Josefin Sans (geometrica de aire art deco) y
+   suelo de losa hidraulica muy tenue. Sin logotipos ni marcas.
+   --------------------------------------------------------------- */
+:root[data-tema="habana"] {
+  color-scheme: light;
+  --fondo: #f2e6cf;
+  --superficie: #fbf4e6;
+  --superficie-alta: #fffaf0;
+  --borde: #dfcba6;
+  --borde-sutil: #eadbbd;
+  --texto: #2f2118;
+  --tenue: #765f48;
+  --laborable: #0b7c75;  /* turquesa de fachada */
+  --sdf: #965e04;        /* ocre amarillo */
+  --especial: #c8325f;   /* rosa colonial */
+  --acento: #1b5a8c;     /* azul del Malecon */
+  --peligro: #b8322a;
+  --celda: #f8efdc;
+  --rosa-neon: #e2457a;
+  --sans: "Josefin Sans", "Futura", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+  --serif: "Josefin Sans", "Futura", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+  --rotulo: Pacifico, "Brush Script MT", cursive;
+}
+
+/* Franja de fachadas arriba y losa hidraulica (flor de cuatro petalos) de fondo. */
+:root[data-tema="habana"] body {
+  background-color: var(--fondo);
+  background-image:
+    linear-gradient(90deg,
+      #e9849f 0 16.6%, #f2c14e 0 33.3%, #3fb8af 0 50%,
+      #2f6fa3 0 66.6%, #f08a5d 0 83.3%, #8cc08a 0),
+    radial-gradient(circle at 50% 50%, rgba(11,124,117,.06) 0 9px, transparent 10px),
+    radial-gradient(circle at 0 0, rgba(200,50,95,.045) 0 14px, transparent 15px),
+    radial-gradient(circle at 100% 0, rgba(200,50,95,.045) 0 14px, transparent 15px),
+    radial-gradient(circle at 0 100%, rgba(200,50,95,.045) 0 14px, transparent 15px),
+    radial-gradient(circle at 100% 100%, rgba(200,50,95,.045) 0 14px, transparent 15px),
+    conic-gradient(from 45deg at 50% 50%, rgba(169,108,6,.035) 0 25%, transparent 0 50%, rgba(169,108,6,.035) 0 75%, transparent 0);
+  background-size: 100% 6px, 56px 56px, 56px 56px, 56px 56px, 56px 56px, 56px 56px, 56px 56px;
+  background-repeat: no-repeat, repeat, repeat, repeat, repeat, repeat, repeat;
+  background-position: top left, 0 6px, 0 6px, 0 6px, 0 6px, 0 6px, 0 6px;
+  font-size: 15.5px;
+}
+
+:root[data-tema="habana"] h1.marca {
+  font-family: var(--rotulo); font-weight: 400;
+  font-size: 2.15rem; line-height: 1.15; letter-spacing: 0;
+  color: var(--rosa-neon);
+  text-shadow: 2px 2px 0 #3fb8af, 0 0 14px rgba(226,69,122,.25);
+}
+:root[data-tema="habana"] .submarca {
+  font-family: var(--sans); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .2em; font-size: 10.5px;
+  color: var(--acento);
+}
+:root[data-tema="habana"] .mes-titulo,
+:root[data-tema="habana"] .modal-fecha {
+  font-family: var(--rotulo); font-weight: 400; font-size: 1.45rem;
+  color: var(--acento);
+}
+:root[data-tema="habana"] .mes-anio { color: var(--especial); }
+:root[data-tema="habana"] .etiqueta {
+  color: var(--laborable); font-weight: 700; letter-spacing: .16em;
+}
+:root[data-tema="habana"] .pestanas button,
+:root[data-tema="habana"] .etiqueta-campo {
+  text-transform: uppercase; letter-spacing: .1em; font-weight: 700;
+}
+:root[data-tema="habana"] .pestanas { background: var(--superficie-alta); }
+:root[data-tema="habana"] .pestanas button.activo { color: #fffaf0; }
+:root[data-tema="habana"] .cabecera-semana {
+  font-family: var(--sans); font-weight: 700; letter-spacing: .12em; color: var(--especial);
+}
+
+/* Cada tarjeta lleva el color de una fachada distinta en el alero. */
+:root[data-tema="habana"] .tarjeta {
+  border-top: 4px solid #3fb8af;
+  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 10px 22px -16px rgba(90,55,20,.45);
+}
+:root[data-tema="habana"] .tarjeta:nth-of-type(4n+2) { border-top-color: #e9849f; }
+:root[data-tema="habana"] .tarjeta:nth-of-type(4n+3) { border-top-color: #f2c14e; }
+:root[data-tema="habana"] .tarjeta:nth-of-type(4n+4) { border-top-color: #2f6fa3; }
+
+:root[data-tema="habana"] .dia { border-radius: 12px; }
+:root[data-tema="habana"] .dia .num { font-weight: 600; }
+:root[data-tema="habana"] .dia.hoy {
+  box-shadow: 0 0 0 1px var(--acento) inset, 0 3px 10px -4px rgba(27,90,140,.55);
+}
+
+/* La cifra que importa, como el precio pintado en la pizarra de un paladar. */
+:root[data-tema="habana"] .total.cifra,
+:root[data-tema="habana"] td.cifra.total {
+  font-family: var(--sans); font-weight: 700; font-size: 1.4rem;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--especial);
+}
+:root[data-tema="habana"] button { font-weight: 600; }
+:root[data-tema="habana"] button.primario { color: #fffaf0; }
+:root[data-tema="habana"] #modal { background: rgba(47,33,24,.5); }
+:root[data-tema="habana"] #modal .caja {
+  border-top: 4px solid var(--rosa-neon);
+  box-shadow: 0 24px 60px -20px rgba(60,30,10,.5);
+}
+
+/* Bienvenida: el texto como una postal escrita a mano. */
+:root[data-tema="habana"] .crawl p {
+  font-size: 1.02rem; line-height: 1.5;
+  border-left: 3px solid var(--rosa-neon); padding-left: .8rem;
+}
+
+/* ---------------------------------------------------------------
+   Intro de La Habana: atardecer en el Malecon. El sol se pone sobre
+   el mar, pasa un coche de los cincuenta y se enciende el rotulo de
+   neon con su parpadeo. Unos diez segundos; se salta igual que la
+   espacial.
+   --------------------------------------------------------------- */
+#intro.intro-habana {
+  background: linear-gradient(#2b1d4f 0%, #6e3474 28%, #d8567a 50%, #f6a04d 64.6%, #16496f 64.6%, #0d2f4d 100%);
+}
+#intro.intro-habana #intro-saltar {
+  border-color: rgba(255,240,230,.45); color: #fde8dc; background: rgba(43,29,79,.35);
+}
+.hab-sol {
+  position: absolute; left: 50%; top: 64.6%;
+  width: min(42vmin, 260px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #fff3b0, #ffc94d 45%, #ff8a3d 75%);
+  box-shadow: 0 0 60px 20px rgba(255,160,70,.45);
+  transform: translate(-50%, -85%);
+  animation: habSol 10s ease-in forwards;
+}
+@keyframes habSol {
+  from { transform: translate(-50%, -85%); }
+  to   { transform: translate(-50%, -30%); }
+}
+/* El mar tapa el sol al ponerse. */
+.hab-mar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 35.4%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 7px, rgba(255,190,110,.22) 7px 8px, transparent 8px 15px),
+    linear-gradient(#1b5a8c, #0d2f4d);
+  background-size: 100% 15px, 100% 100%;
+  animation: habOlas 2.2s linear infinite;
+}
+.hab-mar::after {  /* reflejo del sol */
+  content: ""; position: absolute; left: 50%; top: 0; width: min(30vmin, 190px); height: 70%;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, rgba(255,214,120,.55) 0 3px, transparent 3px 11px);
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent);
+}
+@keyframes habOlas { to { background-position: 0 15px, 0 0; } }
+.hab-ciudad {
+  position: absolute; left: 0; bottom: 38.6%; width: 100%; height: 22%;
+  fill: #2a1638;
+}
+.hab-malecon {
+  position: absolute; left: 0; right: 0; bottom: 35.4%; height: 3.2%;
+  background: linear-gradient(#e9d2a8, #b99a6c);
+  box-shadow: 0 2px 0 rgba(0,0,0,.25);
+}
+.hab-coche {
+  position: absolute; bottom: 38.4%; left: 0; width: clamp(90px, 22vw, 150px);
+  transform: translateX(-40vw);
+  animation: habCoche 6.5s cubic-bezier(.35,.1,.4,1) .6s forwards;
+}
+@keyframes habCoche { from { transform: translateX(-40vw); } to { transform: translateX(130vw); } }
+.hab-rotulo {
+  position: absolute; left: 0; right: 0; top: 12%; text-align: center; z-index: 2;
+  padding: 0 1rem;
+}
+.hab-neon {
+  display: inline-block;
+  font-family: Pacifico, "Brush Script MT", cursive;
+  font-size: clamp(3rem, 15vw, 6.2rem); line-height: 1.15;
+  color: #fff0f5; opacity: .12;
+  animation: habNeon 2.6s steps(1, end) 1.2s forwards;
+}
+@keyframes habNeon {
+  0%   { opacity: .9; text-shadow: 0 0 6px #ff5c93, 0 0 18px #ff2d78, 0 0 40px #ff2d78; }
+  8%   { opacity: .15; text-shadow: none; }
+  14%  { opacity: 1; text-shadow: 0 0 6px #ff5c93, 0 0 18px #ff2d78, 0 0 40px #ff2d78; }
+  22%  { opacity: .2; text-shadow: none; }
+  26%, 100% { opacity: 1; text-shadow: 0 0 6px #ff5c93, 0 0 20px #ff2d78, 0 0 46px #ff2d78, 0 0 80px rgba(255,45,120,.6); }
+}
+.hab-sub {
+  margin: .4rem 0 0; color: #7ff0e6;
+  font-family: "Josefin Sans", "Century Gothic", sans-serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .3em; font-size: clamp(.7rem, 2.6vw, .95rem);
+  text-shadow: 0 0 8px rgba(63,232,215,.8);
+  opacity: 0; animation: habAparece 1s ease-out 3.6s forwards;
+}
+.hab-lema {
+  position: absolute; left: 0; right: 0; bottom: 9%; z-index: 2;
+  width: min(86%, 520px); margin: 0 auto; text-align: center;
+  color: #fde8dc; font-family: "Josefin Sans", "Century Gothic", sans-serif;
+  font-size: clamp(.95rem, 3.4vw, 1.15rem); line-height: 1.5;
+  opacity: 0; animation: habAparece 1.2s ease-out 4.6s forwards;
+}
+@keyframes habAparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }

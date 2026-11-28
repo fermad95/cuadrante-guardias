@@ -99,7 +99,7 @@ function partida(semilla, nDispositivos, nPasos) {
   inicial.actualizadoEn = 1;
   const mundo = { nube: copiar(inicial), reloj: 10, escrituras: 0 };
   const dispositivos = Array.from({ length: nDispositivos }, (_, i) => ({
-    local: { ...copiar(inicial), config: { ...inicial.config, tema: i % 2 ? "sobrio" : "espacial" } },
+    local: { ...copiar(inicial), config: { ...inicial.config, tema: ["sobrio", "espacial", "habana"][i % 3] } },
     base: copiar(inicial),
   }));
   const tocadaPor = new Map(); // clave -> conjunto de dispositivos que la han tocado
@@ -132,7 +132,7 @@ function partida(semilla, nDispositivos, nPasos) {
   for (const [clave, valor] of esperado) {
     assert.deepEqual(copiar(valorDe(mundo.nube, clave) ?? null), valor, `${donde}: ${clave} no quedo como lo dejo su unico autor`);
   }
-  for (const d of dispositivos) assert.ok(["sobrio", "espacial"].includes(d.local.config.tema), `${donde}: se ha perdido el tema`);
+  for (const d of dispositivos) assert.ok(["sobrio", "espacial", "habana"].includes(d.local.config.tema), `${donde}: se ha perdido el tema`);
 }
 
 test("2 dispositivos, 2000 partidas al azar: convergen, no hay vaiven y no se pierde nada", () => {

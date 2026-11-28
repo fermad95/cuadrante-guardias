@@ -141,6 +141,13 @@ test("una configuracion rota vuelve a sus valores por defecto en vez de romper l
   assert.equal(c.tema, d.tema);
 });
 
+test("los tres temas sobreviven al saneado y uno desconocido vuelve al de por defecto", () => {
+  for (const tema of ["sobrio", "espacial", "habana"]) {
+    assert.equal(sanearConfig({ ...estadoInicial().config, tema }).tema, tema);
+  }
+  assert.equal(sanearConfig({ ...estadoInicial().config, tema: "varadero" }).tema, estadoInicial().config.tema);
+});
+
 test("una configuracion valida no se toca al sanearla", () => {
   const buena = {
     ...estadoInicial().config, inicioResidencia: "2026-05-27", cortarAMedianoche: false, retencionBase: 0.1,

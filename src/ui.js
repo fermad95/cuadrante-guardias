@@ -74,6 +74,44 @@ const GUION = {
   ],
 };
 
+const TEMAS_CON_INTRO = ["espacial", "habana"];
+
+// Color de la barra del navegador en el movil, a juego con el fondo del tema.
+const COLOR_BARRA = { habana: "#f2e6cf" };
+
+function aplicarTema(tema) {
+  document.documentElement.dataset.tema = tema || "sobrio";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = COLOR_BARRA[tema] || "#05070d";
+}
+
+// Atardecer en el Malecon: silueta de ciudad generica, un coche de los
+// cincuenta y el rotulo de neon. Todo dibujado aqui, sin imagenes.
+const INTRO_HABANA = `
+  <button id="intro-saltar">Saltar ▸</button>
+  <div class="hab-sol"></div>
+  <svg class="hab-ciudad" viewBox="0 0 400 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 100V60h20V48h14v12h14V40h22v15h12V30h4v-8h4v8h4v25h16V45h22v17h18V38q20-26 40 0v24h15V50h23V30h16v20h18v8h18V42h20v14h18V35h4V25h4v10h4v21h20V46h22v14h28v40z"/>
+  </svg>
+  <div class="hab-malecon"></div>
+  <svg class="hab-coche" viewBox="0 0 160 56" aria-hidden="true">
+    <path d="M10 26l-6-8 14 7z" fill="#e2457a"/>
+    <path d="M6 42q-3-12 12-14l26-2q12-14 32-14h28q14 1 22 14l22 2q12 2 10 14z" fill="#3fd0c4"/>
+    <path d="M50 26q10-11 26-11h26q11 1 18 11z" fill="#fff4dc"/>
+    <path d="M55 25q8-8 20-8h10v8zm34 0v-8h12q9 1 14 8z" fill="#2b1d4f" opacity=".75"/>
+    <path d="M10 34h144" stroke="#f4f1ea" stroke-width="2"/>
+    <circle cx="153" cy="33" r="3" fill="#ffe27a"/>
+    <circle cx="38" cy="43" r="9" fill="#1a1020"/><circle cx="38" cy="43" r="4" fill="#d9d9d9"/>
+    <circle cx="124" cy="43" r="9" fill="#1a1020"/><circle cx="124" cy="43" r="4" fill="#d9d9d9"/>
+  </svg>
+  <div class="hab-mar"></div>
+  <div class="hab-rotulo">
+    <span class="hab-neon">Cuadrante</span>
+    <p class="hab-sub">Guardias MIR · Malecón</p>
+  </div>
+  <p class="hab-lema">Cae la tarde sobre el Malecón. El residente sale de la guardia,
+    se sienta en el muro y echa cuentas: cada hora, cada festivo, cada centavo.</p>`;
+
 function hoyISO() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -283,7 +321,7 @@ export function iniciar(raiz, almacen) {
   }
 
   function pintar() {
-    document.documentElement.dataset.tema = estado.config.tema || "sobrio";
+    aplicarTema(estado.config.tema);
     if (!estado.config.inicioResidencia) return pintarBienvenida();
     raiz.querySelector("#pestanas").hidden = false;
     raiz.querySelector("#pestanas").innerHTML = PESTANAS
@@ -308,7 +346,9 @@ export function iniciar(raiz, almacen) {
     const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (sinMovimiento && !pedida) return;
 
-    caja.innerHTML = `
+    const habana = estado.config.tema === "habana";
+    caja.classList.toggle("intro-habana", habana);
+    caja.innerHTML = habana ? INTRO_HABANA : `
       <button id="intro-saltar">Saltar ▸</button>
       <p class="intro-lejos">Hace mucho tiempo, en un hospital muy, muy lejano....</p>
       <div class="intro-logo">Cuadrante</div>
@@ -330,7 +370,7 @@ export function iniciar(raiz, almacen) {
       document.removeEventListener("keydown", porTecla);
     };
     const porTecla = (ev) => { if (ev.key === "Escape" || ev.key === " ") cerrar(); };
-    const reloj = setTimeout(cerrar, 38000);
+    const reloj = setTimeout(cerrar, habana ? 10500 : 38000);
     caja.onclick = cerrar;
     document.addEventListener("keydown", porTecla);
   }
@@ -935,8 +975,9 @@ export function iniciar(raiz, almacen) {
       <div class="chips">
         <button data-tema="sobrio" class="${(c.tema || "sobrio") === "sobrio" ? "activo" : ""}">Sobrio</button>
         <button data-tema="espacial" class="${c.tema === "espacial" ? "activo" : ""}">Una galaxia muy lejana</button>
+        <button data-tema="habana" class="${c.tema === "habana" ? "activo" : ""}">La Habana</button>
       </div>
-      ${c.tema === "espacial" ? `<div class="chips" style="margin-top:.4rem">
+      ${TEMAS_CON_INTRO.includes(c.tema) ? `<div class="chips" style="margin-top:.4rem">
         <button id="a-intro">▶ Ver la intro</button></div>
         ${window.matchMedia("(prefers-reduced-motion: reduce)").matches
           ? `<p class="aviso">Tu sistema pide reducir las animaciones, así que la
@@ -1023,7 +1064,7 @@ export function iniciar(raiz, almacen) {
       }
       else if (b.dataset.tema) {
         c.tema = b.dataset.tema;
-        document.documentElement.dataset.tema = c.tema;
+        aplicarTema(c.tema);
         persistir();
         abrirAjustes(); // se repinta para que el boton activo sea el nuevo
       }
@@ -1129,7 +1170,7 @@ export function iniciar(raiz, almacen) {
       if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) {
         estado.config.inicioResidencia = valor;
         persistir(); pintar();
-        if (estado.config.tema === "espacial") lanzarIntro();
+        if (TEMAS_CON_INTRO.includes(estado.config.tema)) lanzarIntro();
       }
     }
     else if (b.dataset.pestana) { pestana = b.dataset.pestana; pintar(); }
